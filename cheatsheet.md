@@ -13,8 +13,8 @@ Quick reference for commonly used shortcuts in Kitty.
 | `mod + ← / →` | Switch between tabs    |
 | `mod + [ / ]` | Switch between windows |
 | `mod + F11`   | Toggle fullscreen      |
-| `mod + W`     | Resize windows         |
-| `mod + L`     | Re-arrange windows     |
+| `mod + R`     | Resize windows         |
+| `mod + L`     | Next layout            |
 
 ---
 
@@ -31,8 +31,8 @@ Quick reference for commonly used shortcuts in Kitty.
 
 | Shortcut         | Action                    |
 | ---------------- | ------------------------- |
-| `mod + F7`       | Show panel/window numbers |
-| `mod + <number>` | Jump to selected panel    |
+| `mod + F7`       | Show panel/window numbers and jump to one |
+| `mod + 1..0`     | Jump to window 1 to 10    |
 
 ---
 
@@ -45,7 +45,7 @@ Quick reference for commonly used shortcuts in Kitty.
 Start broadcasting commands to all windows:
 
 ```bash
-launch --allow-remote-control kitty +kitten broadcast
+launch --allow-remote-control kitten broadcast
 ```
 
 ---
@@ -97,7 +97,7 @@ launch --allow-remote-control kitty +kitten broadcast
 | `mod + [`     | Previous window       |
 | `mod + F`     | Move window forward   |
 | `mod + B`     | Move window backward  |
-| `mod + ``     | Move window to top    |
+| ``mod + ` ``  | Move window to top    |
 | `mod + F7`    | Visually focus window |
 | `mod + F8`    | Visually swap window  |
 | `mod + 1..0`  | Focus specific window |
@@ -115,14 +115,14 @@ map shift+down move_window up
 # Previous window
 map ctrl+p nth_window -1
 
-# Detach window
+# Detach window (to a new OS window, a new tab, or ask where)
 map ctrl+f2 detach_window
 map ctrl+f3 detach_window new-tab
 map ctrl+f4 detach_window ask
 
-# Detach tab
-map ctrl+f2 detach_tab
-map ctrl+f4 detach_tab ask
+# Detach tab (each key can only do one thing, so these use other keys)
+map ctrl+f5 detach_tab
+map ctrl+f6 detach_tab ask
 
 # Close all except current
 map f9 close_other_windows_in_tab
@@ -158,7 +158,7 @@ map f9 close_other_windows_in_tab
 
 | Shortcut      | Action           |
 | ------------- | ---------------- |
-| `mod + A > M` | Increase opacity |
+| `mod + A > M` | Increase opacity (needs `dynamic_background_opacity yes`) |
 | `mod + A > L` | Decrease opacity |
 | `mod + A > 1` | Full opacity     |
 | `mod + A > D` | Reset opacity    |
